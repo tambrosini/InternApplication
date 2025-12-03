@@ -33,8 +33,15 @@ export class HomeComponent {
   housingService: HousingService = inject(HousingService);
   filteredLocationList: HousingLocation[] = [];
   constructor() {
-    this.housingLocationList = this.housingService.getAllHousingLocations();
-    this.filteredLocationList = this.housingLocationList;
+    this.housingService.getAllHousingLocations().subscribe({
+      next: (locations) => {
+        this.housingLocationList = locations;
+        this.filteredLocationList = locations;
+      },
+      error: (error) => {
+        console.error('HomeComponent: Error fetching housing locations:', error);
+      }
+    });
   }
   filterResults(text: string) {
     if (!text) {

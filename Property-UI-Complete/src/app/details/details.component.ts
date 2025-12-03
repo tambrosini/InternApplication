@@ -60,7 +60,12 @@ export class DetailsComponent {
 
   constructor() {
     const housingLocationId = parseInt(this.route.snapshot.params['id'], 10);
-    this.housingLocation = this.housingService.getHousingLocationById(housingLocationId);
+    this.housingService.getHousingLocationById(housingLocationId).subscribe({
+      next: (location) => {
+        this.housingLocation = location;
+      },
+      error: (error) => console.error('Error fetching housing location:', error)
+    });
   }
 
   submitApplication() {

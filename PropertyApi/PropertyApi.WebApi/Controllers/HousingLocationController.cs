@@ -15,14 +15,14 @@ public class HousingLocationController : ControllerBase
     }
     
     [HttpGet("{id:int}", Name = "GetById")]
-    public async Task<IActionResult> Get(int id)
+    public IActionResult Get(int id)
     {
         var item = _context.HousingLocations.FirstOrDefault(h => h.Id == id);
         return Ok(item);
     }
 
     [HttpGet("", Name = "FindItemByName")]
-    public async Task<IActionResult> Find(string? title)
+    public IActionResult Find(string? title)
     {
         if (string.IsNullOrEmpty(title))
         {
@@ -30,8 +30,8 @@ public class HousingLocationController : ControllerBase
         }
         else
         {
-            var heroesToReturn = _context.HousingLocations.Where(x => x.Name.ToLower().Contains(title.ToLower())).ToList();
-            return Ok(heroesToReturn);
+            var locationsToReturn = _context.HousingLocations.Where(x => x.Name.ToLower().Contains(title.ToLower())).ToList();
+            return Ok(locationsToReturn);
         }
 
     }
@@ -58,8 +58,8 @@ public class HousingLocationController : ControllerBase
     [HttpDelete("{id:int}", Name = "DeleteById")]
     public async Task<IActionResult> Delete(int id)
     {
-        var hero = _context.HousingLocations.First(x => x.Id == id);
-        _context.Remove(hero);
+        var location = _context.HousingLocations.First(x => x.Id == id);
+        _context.Remove(location);
         await _context.SaveChangesAsync();
         return Ok();
     }

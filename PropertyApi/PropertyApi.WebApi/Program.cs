@@ -5,7 +5,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+    });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -38,6 +42,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("CORS");
+
 app.UseAuthorization();
 
 app.MapControllers();
@@ -60,7 +66,7 @@ static void InitialiseDb(WebApplication app)
             Name = "Acme Fresh Start Housing",
             City = "Chicago",
             State = "IL",
-            Photo = "/bernard-hermant-CLKGGwIBTaY-unsplash.jpg",
+            Photo = "https://angular.io/assets/images/tutorials/faa/bernard-hermant-CLKGGwIBTaY-unsplash.jpg",
             AvailableUnits = 4,
             Wifi = true,
             Laundry = true
@@ -70,7 +76,7 @@ static void InitialiseDb(WebApplication app)
             Name = "A113 Transitional Housing",
             City = "Santa Monica",
             State = "CA",
-            Photo = "/brandon-griggs-wR11KBaB86U-unsplash.jpg",
+            Photo = "https://angular.io/assets/images/tutorials/faa/brandon-griggs-wR11KBaB86U-unsplash.jpg",
             AvailableUnits = 0,
             Wifi = false,
             Laundry = true
@@ -80,7 +86,7 @@ static void InitialiseDb(WebApplication app)
             Name = "Warm Beds Housing Support",
             City = "Juneau",
             State = "AK",
-            Photo = "/i-do-nothing-but-love-lAyXdl1-Wmc-unsplash.jpg",
+            Photo = "https://angular.io/assets/images/tutorials/faa/i-do-nothing-but-love-lAyXdl1-Wmc-unsplash.jpg",
             AvailableUnits = 1,
             Wifi = false,
             Laundry = false
